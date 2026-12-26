@@ -158,3 +158,104 @@ $("askform").onsubmit = async (e) => {
     if (mine === run) $("answer").textContent = data.answer;
   } catch (err) { if (mine === run) $("answer").textContent = err.message; }
 };
+
+
+// AI connection-diagram generator. SVG elements and labels are created safely with DOM APIs.
+const generatorForm = $("generate-form");
+if (generatorForm) {
+  let lastDiagram = null;
+  const svgNS = "http://www.w3.org/2000/svg";
+  function svgEl(tag, attrs = {}, text) {
+    const node = document.createElementNS(svgNS, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, String(value));
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function drawDiagram(data) {
+    const svg = $("circuit-svg");
+    svg.replaceChildren();
+    const nodes = data.nodes;
+    const cols = 3, cardW = 190, cardH = 76, gapX = 48, gapY = 72, pad = 28;
+    const positions = new Map();
+    nodes.forEach((node, index) => {
+      const col = index % cols, row = Math.floor(index / cols);
+      positions.set(node.id, { x: pad + col * (cardW + gapX), y: pad + row * (cardH + gapY) });
+    });
+    const rows = Math.ceil(nodes.length / cols);
+    const width = pad * 2 + cols * cardW + (cols - 1) * gapX;
+    const height = pad * 2 + rows * cardH + Math.max(0, rows - 1) * gapY;
+    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    svg.setAttribute("width", width);
+    svg.setAttribute("height", height);
+
+    (Array.isArray(data.connections) ? data.connections : []).forEach((edge, index) => {
+      const a = positions.get(edge.from), b = positions.get(edge.to);
+      if (!a || !b) return;
+      const x1 = a.x + cardW / 2, y1 = a.y + cardH / 2;
+      const x2 = b.x + cardW / 2, y2 = b.y + cardH / 2;
+      const midX = (x1 + x2) / 2;
+      svg.append(svgEl("path", { d: `M ${x1} ${y1} L ${midX} ${y1} L ${midX} ${y2} L ${x2} ${y2}`, class: "wire" }));
+      if (edge.label) {
+        const label = svgEl("text", { x: midX + 5, y: (y1 + y2) / 2 - 5, class: "wire-label" }, edge.label);
+        svg.append(label);
+      }
+    });
+    nodes.forEach((node) => {
+      const pos = positions.get(node.id);
+      const group = svgEl("g");
+      group.append(svgEl("rect", { x: pos.x, y: pos.y, width: cardW, height: cardH, rx: 9, class: "node-box" }));
+      group.append(svgEl("text", { x: pos.x + 12, y: pos.y + 25, class: "node-title" }, node.label || node.id));
+      group.append(svgEl("text", { x: pos.x + 12, y: pos.y + 47, class: "node-kind" }, `${node.kind || "component"} · ${node.id}`));
+      if (node.note) group.append(svgEl("title", {}, node.note));
+      svg.append(group);
+    });
+  }
+  function renderDetails(data) {
+    const root = $("generated-details");
+    root.replaceChildren();
+    const componentList = el("ul");
+    data.nodes.forEach((n) => componentList.append(el("li", `${n.label || n.id}: ${n.note || n.kind || "component"}`)));
+    root.append(componentList);
+    const connectionList = el("ol");
+    (data.connections || []).forEach((c) => {
+      const from = data.nodes.find((n) => n.id === c.from)?.label || c.from;
+      const to = data.nodes.find((n) => n.id === c.to)?.label || c.to;
+      connectionList.append(el("li", `${from} → ${to}${c.label ? ` (${c.label})` : ""}`));
+    });
+    root.append(el("h4", "Connections"), connectionList);
+    $("generated-warnings").replaceChildren(...(data.warnings || []).map((w) => el("p", `⚠ ${w}`)));
+  }
+  generatorForm.onsubmit = async (event) => {
+    event.preventDefault();
+    const description = $("circuit-description").value.trim();
+    $("generator-status").textContent = "Generating your connection diagram…";
+    $("generate-button").disabled = true;
+    $("generated-result").hidden = true;
+    try {
+      const data = await post("/api/generate-circuit", { description });
+      lastDiagram = data;
+      $("generated-title").textContent = data.title || "Generated circuit";
+      $("generated-description").textContent = data.description || "Conceptual connection map.";
+      drawDiagram(data);
+      renderDetails(data);
+      $("generated-result").hidden = false;
+      $("generator-status").textContent = "Diagram generated. Review every connection and component value before building.";
+    } catch (error) {
+      $("generator-status").textContent = error.message;
+    } finally {
+      $("generate-button").disabled = false;
+    }
+  };
+  $("download-svg").onclick = () => {
+    if (!lastDiagram) return;
+    const svg = $("circuit-svg").cloneNode(true);
+    svg.setAttribute("xmlns", svgNS);
+    const blob = new Blob([new XMLSerializer().serializeToString(svg)], { type: "image/svg+xml" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "circuitsage-connection-diagram.svg";
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+}

@@ -1,18 +1,9 @@
-# API keys and environment variables
 .env
 .env.*
-
-# Python cache files
-__pycache__/
-*.pyc
-
-# Virtual environments
 .venv/
 venv/
-
-# System files
+__pycache__/
+*.pyc
 .DS_Store
 Thumbs.db
-
-# Editor settings
 .vscode/

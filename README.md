@@ -2,7 +2,8 @@
 Track: AI for Everyday Life
 
 Upload a circuit image and get the working, component list, build steps, viva questions and
-troubleshooting help. For common-emitter stages, a formula-based fault finder turns three
+troubleshooting help. Describe a low-voltage learning circuit to generate a conceptual component
+connection map that can be viewed in the browser and downloaded as SVG. For common-emitter stages, a formula-based fault finder turns three
 multimeter readings into a likely fault.
 
 ## Run it (Python 3.9+, nothing to install)
@@ -12,7 +13,7 @@ multimeter readings into a likely fault.
 3. `python server.py` (or `python3`), then open http://127.0.0.1:8000
 
 Without a key, "Open saved demo" and the fault finder still work.
-Settings: `GEMINI_MODEL` (default gemini-3.8-flash), `PORT`, `HOST`, `RATE_LIMIT_PER_MIN`.
+Settings: `GEMINI_MODEL` (set this to a model currently available to your API key), `PORT`, `HOST`, `RATE_LIMIT_PER_MIN`.
 
 ## Tests
     python -m unittest discover -s tests
@@ -31,6 +32,9 @@ Free-tier uploads may be used by Google to improve its products, so upload no pr
 3. "The lab output is dead." Enter Base 2.1, Emitter 0, Collector 12 and find the fault.
 4. Change to Base 0, Emitter 0, Collector 12 to show a different diagnosis.
 5. Ask a follow-up: "What happens if I remove CE?"
+
+## Circuit diagram generator limits
+The generator creates an AI-produced conceptual connection map, not a verified electrical schematic or simulator output. It does not calculate component ratings or guarantee that the circuit will work. Verify every connection, component value, polarity and datasheet before constructing or powering a circuit. It is intended for low-voltage educational circuits only.
 
 ## Limits
 - AI reading of photos, especially messy breadboards, can be wrong. Schematics work best.

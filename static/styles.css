@@ -21,3 +21,14 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;b
 .match{border-left:4px solid var(--trace);padding-left:12px;margin-top:12px}
 details{border-bottom:1px solid var(--line);padding:8px 0}summary{cursor:pointer}
 footer{text-align:center;font-size:13px;opacity:.7;padding:16px}
+
+textarea{font:inherit;padding:10px;border:1px solid var(--line);border-radius:6px;width:100%;resize:vertical}
+#generator{margin-top:16px}
+.diagram-wrap{overflow:auto;background:#fbfdfc;border:1px solid var(--line);border-radius:8px;padding:10px;margin:12px 0}
+#circuit-svg{display:block;max-width:none}
+.wire{fill:none;stroke:var(--trace);stroke-width:2.5;stroke-linejoin:round}
+.wire-label{font:12px system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#fbfdfc;stroke-width:4px;stroke-linejoin:round}
+.node-box{fill:#fff;stroke:var(--trace);stroke-width:2}
+.node-title{font:600 14px system-ui,sans-serif;fill:var(--ink)}
+.node-kind{font:12px system-ui,sans-serif;fill:#52635d}
+#generated-warnings{margin-top:12px}

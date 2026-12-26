@@ -21,6 +21,26 @@
     <p id="status" role="status"></p>
   </section>
 
+  <section class="card" id="generator">
+    <h2>AI Circuit Diagram Generator</h2>
+    <p>Describe a low-voltage learning circuit. CircuitSage will create a component connection map.</p>
+    <form id="generate-form">
+      <label for="circuit-description">What circuit would you like to build?</label>
+      <textarea id="circuit-description" rows="3" maxlength="1200" placeholder="Example: Create a 5 V LED indicator circuit with a current-limiting resistor and an on/off switch."></textarea>
+      <div class="row"><button id="generate-button">Generate connection diagram</button></div>
+    </form>
+    <p id="generator-status" role="status"></p>
+    <div id="generated-result" hidden>
+      <h3 id="generated-title"></h3>
+      <p id="generated-description"></p>
+      <div class="diagram-wrap"><svg id="circuit-svg" role="img" aria-label="Generated circuit connection diagram"></svg></div>
+      <div class="row"><button id="download-svg" class="ghost" type="button">Download SVG diagram</button></div>
+      <h4>Components and connections</h4>
+      <div id="generated-details"></div>
+      <div id="generated-warnings" class="banner"></div>
+    </div>
+  </section>
+
   <section id="results" hidden>
     <p id="source" class="banner"></p>
     <h2 id="title"></h2>
