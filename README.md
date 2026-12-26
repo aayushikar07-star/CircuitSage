@@ -40,3 +40,6 @@ The generator creates an AI-produced conceptual connection map, not a verified e
 - AI reading of photos, especially messy breadboards, can be wrong. Schematics work best.
 - The fault finder covers one topology, single faults, DC only, with VBE = 0.7 V.
 - Simulated fault readings are ideal. Validate them on a real breadboard.
+
+#Demo link
+https://youtu.be/O76aMnoycgg
