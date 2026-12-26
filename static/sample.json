@@ -1,0 +1,174 @@
+{
+ "is_circuit": true,
+ "title": "Common-emitter amplifier with voltage-divider bias",
+ "confidence": "high",
+ "unreadable": [],
+ "working": [
+  "R1 and R2 divide the 12 V supply to hold the base at about 2.05 V. This keeps the transistor in its active region.",
+  "The emitter sits about 0.7 V below the base, near 1.35 V, so about 1.35 mA flows through RE. RE stabilises this current against temperature and changes in beta.",
+  "C1 passes the AC input to the base while blocking DC, so the source does not disturb the bias.",
+  "A small change in base voltage makes a much larger change in collector current. That current through RC and RL becomes a larger voltage swing at the collector.",
+  "CE bypasses RE for AC, which raises the gain from about 4 to about 222 (ideal mid-band estimate, beta = 200).",
+  "Output is inverted: it is 180 degrees out of phase with the input. C2 removes the DC level before the load."
+ ],
+ "components": [
+  {
+   "ref": "Q1",
+   "type": "NPN transistor",
+   "value": "BC547",
+   "specs": "Typical: VCEO 45 V, IC 100 mA. Check the datasheet for your part and pinout.",
+   "purpose": "Amplifies the signal"
+  },
+  {
+   "ref": "R1",
+   "type": "Resistor",
+   "value": "47 kΩ",
+   "specs": "1/4 W, 5%",
+   "purpose": "Upper bias resistor"
+  },
+  {
+   "ref": "R2",
+   "type": "Resistor",
+   "value": "10 kΩ",
+   "specs": "1/4 W, 5%",
+   "purpose": "Lower bias resistor"
+  },
+  {
+   "ref": "RC",
+   "type": "Resistor",
+   "value": "4.7 kΩ",
+   "specs": "1/4 W, 5%",
+   "purpose": "Collector load"
+  },
+  {
+   "ref": "RE",
+   "type": "Resistor",
+   "value": "1 kΩ",
+   "specs": "1/4 W, 5%",
+   "purpose": "Bias stability"
+  },
+  {
+   "ref": "RL",
+   "type": "Resistor",
+   "value": "47 kΩ",
+   "specs": "1/4 W, 5%",
+   "purpose": "Output load"
+  },
+  {
+   "ref": "C1",
+   "type": "Electrolytic capacitor",
+   "value": "10 µF",
+   "specs": "25 V. Positive lead to the base.",
+   "purpose": "Input coupling"
+  },
+  {
+   "ref": "C2",
+   "type": "Electrolytic capacitor",
+   "value": "10 µF",
+   "specs": "25 V. Positive lead to the collector.",
+   "purpose": "Output coupling"
+  },
+  {
+   "ref": "CE",
+   "type": "Electrolytic capacitor",
+   "value": "100 µF",
+   "specs": "25 V. Positive lead to the emitter.",
+   "purpose": "Emitter bypass"
+  },
+  {
+   "ref": "VCC",
+   "type": "DC supply",
+   "value": "12 V",
+   "specs": "Regulated bench supply",
+   "purpose": "Power"
+  }
+ ],
+ "steps": [
+  "Switch the supply off. Run a red rail for +12 V and a black rail for ground.",
+  "Place Q1 with its three legs in separate rows. Confirm C, B and E from the datasheet.",
+  "Connect R1 from +12 V to the base, and R2 from the base to ground.",
+  "Connect RC from +12 V to the collector.",
+  "Connect RE from the emitter to ground.",
+  "Connect CE across RE with its positive lead on the emitter.",
+  "Connect C1 with its positive lead on the base and the other lead to the signal generator.",
+  "Connect C2 with its positive lead on the collector, then RL from its other lead to ground.",
+  "Power on with no signal. Expect base about 2.05 V, emitter 1.35 V, collector 5.69 V.",
+  "Apply about 10 mV peak, 1 kHz sine wave. Watch input and output on an oscilloscope. Reduce the input if the output clips."
+ ],
+ "viva": [
+  {
+   "level": "basic",
+   "q": "Why is it called common-emitter?",
+   "a": "The emitter is the terminal common to input and output for AC signals. CE makes it AC ground."
+  },
+  {
+   "level": "basic",
+   "q": "What is the phase shift between input and output?",
+   "a": "180 degrees. When base voltage rises, collector current rises and collector voltage falls."
+  },
+  {
+   "level": "intermediate",
+   "q": "Why use voltage-divider bias?",
+   "a": "It keeps the operating point fairly independent of transistor beta and temperature."
+  },
+  {
+   "level": "intermediate",
+   "q": "What happens if CE is removed?",
+   "a": "DC bias is unchanged, but RE now provides AC feedback and gain falls to about 4."
+  },
+  {
+   "level": "advanced",
+   "q": "Estimate the voltage gain.",
+   "a": "re = 26 mV / 1.35 mA = 19.3 Ω. Gain = -(RC || RL) / re = -4.27 kΩ / 19.3 Ω, about -222. Real gain is usually somewhat lower."
+  },
+  {
+   "level": "advanced",
+   "q": "What limits gain at low and high frequencies?",
+   "a": "At low frequencies the coupling and bypass capacitors. At high frequencies the junction and stray capacitances, including the Miller effect."
+  }
+ ],
+ "troubleshooting": [
+  {
+   "symptom": "No output at all",
+   "cause": "No supply, broken ground or open coupling capacitor",
+   "check": "Measure VCC, then probe the signal at the source, base, collector and load in turn",
+   "fix": "Repair the stage where the signal disappears"
+  },
+  {
+   "symptom": "Output clipped on one side",
+   "cause": "Input too large, or wrong operating point",
+   "check": "Lower the input, then measure collector DC voltage",
+   "fix": "Keep input near 10 mV and check R1, R2, RC, RE"
+  },
+  {
+   "symptom": "Gain only about 4",
+   "cause": "CE open or not connected",
+   "check": "Check CE and its breadboard rows",
+   "fix": "Reconnect or replace CE"
+  },
+  {
+   "symptom": "Collector stuck near 12 V",
+   "cause": "Transistor in cut-off or collector open",
+   "check": "Measure base and emitter voltages",
+   "fix": "Use the fault finder below"
+  },
+  {
+   "symptom": "Collector very close to emitter voltage",
+   "cause": "Saturation or shorted transistor",
+   "check": "Measure all three terminals",
+   "fix": "Use the fault finder below"
+  }
+ ],
+ "safety": [
+  "Switch off before rewiring.",
+  "Electrolytic capacitors are polarised. Reversing one can damage it."
+ ],
+ "ce_values": {
+  "vcc": 12,
+  "r1": 47000,
+  "r2": 10000,
+  "rc": 4700,
+  "re": 1000,
+  "rl": 47000
+ }
+}

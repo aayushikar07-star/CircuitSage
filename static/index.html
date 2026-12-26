@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CircuitSage – AI Electronics Lab Assistant</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><h1>Circuit<span>Sage</span></h1><p>Your AI electronics lab assistant</p></header>
+<main>
+  <section class="card">
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="image/png,image/jpeg,image/webp">
+      <strong>Upload a circuit diagram or photo</strong><span>PNG, JPG or WEBP. Click or drag here.</span>
+    </label>
+    <img id="preview" alt="Circuit preview" hidden>
+    <div class="row">
+      <button id="analyze" disabled>Analyze circuit</button>
+      <button id="demo" class="ghost">Open saved demo (works offline)</button>
+    </div>
+    <p id="status" role="status"></p>
+  </section>
+
+  <section id="results" hidden>
+    <p id="source" class="banner"></p>
+    <h2 id="title"></h2>
+    <nav id="tabs"></nav>
+    <div class="card" id="panel"></div>
+
+    <div class="card" id="lab">
+      <h3>Fault finder</h3>
+      <p>For NPN common-emitter stages with divider bias. Calculated by formula, not by AI. Check the values match your circuit.</p>
+      <div class="grid" id="values"></div>
+      <p id="op" class="mono"></p>
+      <h4>Your multimeter readings (black probe on ground, no input signal)</h4>
+      <div class="grid">
+        <label>Base V<input type="number" step="any" id="m-vb"></label>
+        <label>Emitter V<input type="number" step="any" id="m-ve"></label>
+        <label>Collector V<input type="number" step="any" id="m-vc"></label>
+      </div>
+      <button id="diagnose">Find the fault</button>
+      <div id="diagnosis"></div>
+    </div>
+
+    <div class="card">
+      <h3>Ask a follow-up</h3>
+      <form id="askform" class="row"><input id="q" placeholder="Why is CE 100 µF?" maxlength="600"><button>Ask</button></form>
+      <p id="answer"></p>
+    </div>
+  </section>
+</main>
+<footer>AI can misread diagrams. Compare the component list with your circuit before powering it.</footer>
+<script src="ce-math.js"></script><script src="app.js"></script>
+</body></html>

@@ -1,0 +1,23 @@
+:root{--ink:#14213d;--bg:#eef2f0;--card:#fff;--trace:#0b7a5b;--amber:#f2a900;--line:#d5ddd9}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:16px/1.55 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--ink);color:#fff;padding:20px max(16px,calc(50% - 430px));border-bottom:4px solid var(--amber)}
+header h1{margin:0;font-family:ui-monospace,monospace}header h1 span{color:var(--amber)}header p{margin:0;opacity:.8}
+main{max-width:892px;margin:auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px;overflow-x:auto}
+.drop{display:flex;flex-direction:column;align-items:center;border:2px dashed var(--trace);border-radius:10px;padding:24px;cursor:pointer;text-align:center}
+.drop.over{background:#e3f4ee}.drop input{position:absolute;opacity:0;width:1px}.drop:focus-within{outline:3px solid var(--amber)}
+#preview{display:block;max-width:100%;max-height:420px;margin:14px auto}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{background:var(--trace);color:#fff;border:2px solid var(--trace);border-radius:8px;padding:9px 16px;font:inherit;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}button.ghost,nav button{background:#fff;color:var(--trace)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}nav button[aria-selected=true]{background:var(--trace);color:#fff}
+input{font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;width:100%}
+#q{flex:1;min-width:180px;width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+.mono{font-family:ui-monospace,monospace;font-size:14px;background:#f4f7f5;padding:10px;border-radius:6px;white-space:pre-wrap}
+.banner{background:#fff5d6;border-left:4px solid var(--amber);padding:8px 12px}
+.match{border-left:4px solid var(--trace);padding-left:12px;margin-top:12px}
+details{border-bottom:1px solid var(--line);padding:8px 0}summary{cursor:pointer}
+footer{text-align:center;font-size:13px;opacity:.7;padding:16px}
